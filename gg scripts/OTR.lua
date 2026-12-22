@@ -39,20 +39,265 @@ function menu()
 end
 
 function Nitro()
-  gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
-  gg.searchNumber("2;30::5", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)
-  gg.processResume()
 
-  local t = gg.getResults(100000)
-
-  for i, v in ipairs(t) do
-	if v.flags == gg.TYPE_FLOAT then
-	 v.value = "0"
-	 v.freeze = true
-  end
+  local t = gg.choice({
+    "Убрать кд нитро",
+    "Изменение времени",
+    "Убрать время после пересечения границы карты",
+    "Назад"
+  }, nil, "Выбери что надо")
+  if t == nil then return end
+  if t == 1 then SearchNew() end
+  if t == 2 then Time() end
+  if t == 3 then Respawn() end
 end
-    gg.addListItems(t)
-    gg.toast ("готово")
+
+function SearchNew()
+
+  gg.clearResults()
+  gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+  gg.searchNumber("2;30::5", gg.TYPE_FLOAT)
+
+  local r = gg.getResults(2)
+
+  if #r == 2 then
+    r[1].value = "-0.2"
+    r[1].freeze = true
+
+    r[2].value = "-0.30"
+    r[2].freeze = true
+    gg.addListItems(r)
+
+    r[1].address = r[1].address - 4
+    r[1].value = "0"
+    r[1].freeze = true
+
+    r[2].address = r[2].address - 12
+    r[2].value = "0"
+    r[2].freeze = true
+    gg.addListItems(r)
+    gg.toast("Готово")
+ else
+    gg.toast("Не найдено")
+end
+end
+
+function Time()
+
+  local t = gg.choice({
+    "Изменить куда идёт время",
+    "12 AM",
+    "1 AM",
+    "2 AM",
+    "3 AM",
+    "4 AM",
+    "5 AM",
+    "6 AM",
+    "7 AM",
+    "8 AM",
+    "9 AM",
+    "10 AM",
+    "11 AM",
+    "12 PM",
+    "1 PM",
+    "2 PM",
+    "3 PM",
+    "4 PM",
+    "5 PM",
+    "6 PM",
+    "7 PM",
+    "8 PM",
+    "9 PM",
+    "10 PM",
+    "11PM",
+    "12 AM",
+    "-1 AM",
+    "-2 AM",
+    "-3 AM",
+    "-4 AM",
+    "-5 AM",
+    "-6 AM",
+    "-7 AM",
+    "-8 AM",
+    "-9 AM",
+    "-10 AM",
+    "-11 AM",
+    "-12 PM",
+    "-1 PM",
+    "-2 PM",
+    "-3 PM",
+    "-4 PM",
+    "-5 PM",
+    "-6 PM",
+    "-7 PM",
+    "-8 PM",
+    "-9 PM",
+    "-10 PM",
+    "-11PM",
+    "Назад"
+  }, nil, "Выбери время")
+
+  if t == nil then return end
+
+  if t == 1 then
+
+    local t = gg.choice({
+      "Как обычно",
+      "В минус",
+      "Стоит на месте",
+      "Назад"
+    }, nil, "Выбери что сделать")
+
+    if t == nil then return end
+
+    if t >= 1 and t <= 3 then
+
+      local timespeed = ""
+
+      if t == 1 then timespeed = "24" end
+      if t == 2 then timespeed = "-24" end
+      if t == 3 then timespeed = "0" end
+
+     gg.clearResults()
+     gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+     gg.searchNumber("-0.2;-0.30::5", gg.TYPE_FLOAT)
+
+     local r = gg.getResults(10000)
+     if #r == 0 then
+      gg.toast("Не найдено, убери перезарядку нитро если не убрал")
+      return
+   end
+
+     gg.refineNumber("-0.2", gg.TYPE_FLOAT)
+
+     local t = gg.getResults(10000)
+
+     local list = {}
+     for i, v in ipairs(t) do
+       table.insert(list, {
+        address = v.address + 812,
+        flags = gg.TYPE_FLOAT,
+        value = timespeed,
+        freeze = true
+    })
+ end
+
+gg.setValues(list)
+gg.addListItems(list)
+gg.toast("Готово")
+end
+end
+
+  if t >= 2 and t <= 49 then
+
+  local times, offset = "", ""
+
+  if t == 2 then times, offset = "63", "800" end
+  if t == 3 then times, offset = "3712", "800" end
+  if t == 4 then times, offset = "7361", "800" end
+  if t == 5 then times, offset = "10875", "800" end
+  if t == 6 then times, offset = "14479", "800" end
+  if t == 7 then times, offset = "18129", "800" end
+  if t == 8 then times, offset = "21638", "800" end
+  if t == 9 then times, offset = "25230", "800" end
+  if t == 10 then times, offset = "28860", "800" end
+  if t == 11 then times, offset = "32432", "800" end
+  if t == 12 then times, offset = "36038", "800" end
+  if t == 13 then times, offset = "39653", "800" end
+  if t == 14 then times, offset = "43234", "800" end
+  if t == 15 then times, offset = "46860", "800" end
+  if t == 16 then times, offset = "50456", "800" end
+  if t == 17 then times, offset = "54016", "800" end
+  if t == 18 then times, offset = "57657", "800" end
+  if t == 19 then times, offset = "61255", "800" end
+  if t == 20 then times, offset = "64890", "800" end
+  if t == 21 then times, offset = "68453", "800" end
+  if t == 22 then times, offset = "72050", "800" end
+  if t == 23 then times, offset = "75648", "800" end
+  if t == 24 then times, offset = "79339", "800" end
+  if t == 25 then times, offset = "82882", "800" end
+  if t == 26 then times, offset = "63", "800" end
+  if t == 27 then times, offset = "-3712", "800" end
+  if t == 28 then times, offset = "-7361", "800" end
+  if t == 29 then times, offset = "-10875", "800" end
+  if t == 30 then times, offset = "-14479", "800" end
+  if t == 31 then times, offset = "-18129", "800" end
+  if t == 32 then times, offset = "-21638", "800" end
+  if t == 33 then times, offset = "-25230", "800" end
+  if t == 34 then times, offset = "-28860", "800" end
+  if t == 35 then times, offset = "-32432", "800" end
+  if t == 36 then times, offset = "-36038", "800" end
+  if t == 37 then times, offset = "-39653", "800" end
+  if t == 38 then times, offset = "-43234", "800" end
+  if t == 39 then times, offset = "-46860", "800" end
+  if t == 40 then times, offset = "-50456", "800" end
+  if t == 41 then times, offset = "-54016", "800" end
+  if t == 42 then times, offset = "-57657", "800" end
+  if t == 43 then times, offset = "-61255", "800" end
+  if t == 44 then times, offset = "-64890", "800" end
+  if t == 45 then times, offset = "-68453", "800" end
+  if t == 46 then times, offset = "-72050", "800" end
+  if t == 47 then times, offset = "-75648", "800" end
+  if t == 48 then times, offset = "-79339", "800" end
+  if t == 49 then times, offset = "-82882", "800" end
+
+  gg.clearResults()
+  gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+  gg.searchNumber("-0.2;-0.30::5", gg.TYPE_FLOAT)
+
+  local r = gg.getResults(10000)
+  if #r == 0 then
+   gg.toast("Не найдено, убери перезарядку нитро если не убрал")
+   return
+end
+
+  gg.refineNumber("-0.2", gg.TYPE_FLOAT)
+
+  local t = gg.getResults(10000)
+
+  local list = {}
+  for i, v in ipairs(t) do
+    table.insert(list, {
+      address = v.address + offset,
+      flags = gg.TYPE_FLOAT,
+      value = times
+    })
+end
+
+gg.setValues(list)
+gg.toast("Готово")
+end
+end
+
+function Respawn()
+
+  gg.clearResults()
+  gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+  gg.searchNumber("-0.2;-0.30::5", gg.TYPE_FLOAT)
+
+  local r = gg.getResults(10000)
+  if #r == 0 then
+   gg.toast("Не найдено, убери перезарядку нитро если не убрал")
+   return
+end
+
+  gg.refineNumber("-0.2", gg.TYPE_FLOAT)
+
+  local t = gg.getResults(10000)
+
+  local list = {}
+  for i, v in ipairs(t) do
+    table.insert(list, {
+      address = v.address + 252,
+      flags = gg.TYPE_FLOAT,
+      value = 0,
+      freeze = true
+    })
+end
+
+gg.setValues(list)
+gg.addListItems(list)
+gg.toast("Готово")
 end
 
 function Free_card_pack()
@@ -88,7 +333,7 @@ if t == 1 then
  if input == nil then return end
 
  gg.clearResults()
- gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+ gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
  gg.searchNumber(input[1], gg.TYPE_DWORD)
  gg.toast("Теперь потрать нитро и снова открой меню")
 end
@@ -312,7 +557,7 @@ if t == nil then return end
 
 if t == 1 then
  gg.clearResults()
- gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+ gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
  gg.searchNumber("8", gg.TYPE_DWORD)
 
  gg.toast("Зайди в PlayersList")
@@ -410,7 +655,7 @@ end
 
 function Secret_cars()
 
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("101;0;10;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
@@ -418,63 +663,63 @@ gg.editAll("71;0;10;10;25000", gg.TYPE_DWORD)
 gg.processResume()
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("102;0;10;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("72;0;10;10;25000", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("103;0;10;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("73;0;10;10;25000", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("104;0;10;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("74;0;10;10;25000", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("110;5;650;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("75;5;650;650;25000", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("111;5;650;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("76;5;650;650;25000", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("113;3;600;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("77;3;600;600;25000", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("114;5;1;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("78;5;1;1;25000", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("115;14;1;0;25000::17", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("79;14;1;1;25000", gg.TYPE_DWORD)
 gg.processResume()
 
-gg.toast("Секретные машины открыты, использовать можно только в одиночном режиме")
+gg.toast("Возможно, Секретные машины открыты, но это не точно, использовать можно только в одиночном режиме")
 
 end
 
@@ -797,7 +1042,7 @@ if t == 1 then
  gg.toast("Возьми груз")
  gg.sleep(5000)
 
- gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+ gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
  gg.searchNumber("10", gg.TYPE_DWORD)
 
  gg.toast("Выгрузи груз")
@@ -824,7 +1069,7 @@ if t == 2 then
  gg.toast("Возьми груз")
  gg.sleep(5000)
 
- gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+ gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
  gg.searchNumber("28", gg.TYPE_DWORD)
 
  gg.toast("Выгрузи груз")
@@ -1008,7 +1253,7 @@ end
 function CarUnlock()
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;65000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1018,7 +1263,7 @@ gg.processResume()
 gg.processResume()
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;60000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1027,7 +1272,7 @@ gg.editAll("1", gg.TYPE_DWORD)
 gg.processResume()
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;55000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1035,7 +1280,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;50000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1044,7 +1289,7 @@ gg.editAll("1", gg.TYPE_DWORD)
 gg.processResume()
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;48000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1052,14 +1297,14 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;47000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;45000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1068,7 +1313,7 @@ gg.editAll("1", gg.TYPE_DWORD)
 gg.processResume()
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;45000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1076,7 +1321,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;44000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1084,7 +1329,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;43000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1092,7 +1337,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;42000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1100,7 +1345,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;40000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1108,7 +1353,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;37000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1116,7 +1361,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;35000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1124,7 +1369,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;32000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1132,7 +1377,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;30000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1140,7 +1385,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;28000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1148,7 +1393,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;25000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1156,7 +1401,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;20000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1164,7 +1409,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;18000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1172,7 +1417,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;15000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1180,7 +1425,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;10000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1188,7 +1433,7 @@ revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
 gg.editAll("1", gg.TYPE_DWORD)
 
 gg.clearResults()
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("0;5000::9", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 gg.refineNumber("0", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)
@@ -1304,236 +1549,50 @@ function Number1()
     "1111111111",
     "Назад"
   }, nil, "Выбери желаемый уровень")
-  if t == 1 then num1() end
-  if t == 2 then num2() end
-  if t == 3 then num3() end
-  if t == 4 then num4() end
-  if t == 5 then num5() end
-  if t == 6 then num6() end
-  if t == 7 then num7() end
-  if t == 8 then num8() end
-  if t == 9 then num9() end
-  if t == 10 then num10() end
-end
 
-function num1()
+  if t == nil then return end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  if t >=1 and t <=10 then
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561669300,
-     freeze = true
-   })
-end
+  local textnumber = ""
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  if t == 1 then textnumber = "561669300" end
+  if t == 2 then textnumber = "561657012" end
+  if t == 3 then textnumber = "561583284" end
+  if t == 4 then textnumber = "559469748" end
+  if t == 5 then textnumber = "560026801" end
+  if t == 6 then textnumber = "560616578" end
+  if t == 7 then textnumber = "559437482" end
+  if t == 8 then textnumber = "569135493" end
+  if t == 9 then textnumber = "669275993" end
+  if t == 10 then textnumber = "1666470898" end
 
-function num2()
+  local textnumbers = ""
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  if t == 1 then textnumbers = "1" end
+  if t == 2 then textnumbers = "11" end
+  if t == 3 then textnumbers = "111" end
+  if t == 4 then textnumbers = "1111" end
+  if t == 5 then textnumbers = "11111" end
+  if t == 6 then textnumbers = "111111" end
+  if t == 7 then textnumbers = "1111111" end
+  if t == 8 then textnumbers = "11111111" end
+  if t == 9 then textnumbers = "111111111" end
+  if t == 10 then textnumbers = "1111111111" end
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561657012,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 11, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num3()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561583284,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 111, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num4()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559469748,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1111, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num5()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560026801,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 11111, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num6()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560616578,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 111111, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num7()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559437482,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1111111, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num8()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 569135493,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 11111111, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num9()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 669275993,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 111111111, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num10()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 1666470898,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1111111111, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number2()
@@ -1550,214 +1609,48 @@ function Number2()
     "222222222",
     "Назад"
   }, nil, "Выбери желаемый уровень")
+
   if t == nil then return end
-  if t == 1 then num11() end
-  if t == 2 then num12() end
-  if t == 3 then num13() end
-  if t == 4 then num14() end
-  if t == 5 then num15() end
-  if t == 6 then num16() end
-  if t == 7 then num17() end
-  if t == 8 then num18() end
-  if t == 9 then num19() end
-end
 
-function num11()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber2 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561675444,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber2 = "561675444" end
+  if t == 2 then textnumber2 = "561700020" end
+  if t == 3 then textnumber2 = "561814708" end
+  if t == 4 then textnumber2 = "561978549" end
+  if t == 5 then textnumber2 = "558636222" end
+  if t == 6 then textnumber2 = "559553752" end
+  if t == 7 then textnumber2 = "561911945" end
+  if t == 8 then textnumber2 = "538320598" end
+  if t == 9 then textnumber2 = "742792046" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 2, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers2 = ""
 
-function num12()
+  if t == 1 then textnumbers2 = "2" end
+  if t == 2 then textnumbers2 = "22" end
+  if t == 3 then textnumbers2 = "222" end
+  if t == 4 then textnumbers2 = "2222" end
+  if t == 5 then textnumbers2 = "22222" end
+  if t == 6 then textnumbers2 = "222222" end
+  if t == 7 then textnumbers2 = "2222222" end
+  if t == 8 then textnumbers2 = "22222222" end
+  if t == 9 then textnumbers2 = "222222222" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561700020,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber2,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 22, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers2 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num13()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561814708,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 222, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num14()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561978549,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 2222, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num15()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558636222,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 22222, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num16()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559553752,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 222222, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num17()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561911945,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 2222222, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num18()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 538320598,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 22222222, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num19()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 742792046,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 222222222, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number3()
@@ -1774,214 +1667,48 @@ function Number3()
     "333333333",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num20() end
-  if t == 2 then num21() end
-  if t == 3 then num22() end
-  if t == 4 then num23() end
-  if t == 5 then num24() end
-  if t == 6 then num25() end
-  if t == 7 then num26() end
-  if t == 8 then num27() end
-  if t == 9 then num28() end
-end
 
-function num20()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber3 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561673396,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber3 = "561673396" end
+  if t == 2 then textnumber3 = "561734836" end
+  if t == 3 then textnumber3 = "560989364" end
+  if t == 4 then textnumber3 = "559039669" end
+  if t == 5 then textnumber3 = "560710820" end
+  if t == 6 then textnumber3 = "558547990" end
+  if t == 7 then textnumber3 = "559727343" end
+  if t == 8 then textnumber3 = "548979488" end
+  if t == 9 then textnumber3 = "849397628" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 3, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers3 = ""
 
-function num21()
+  if t == 1 then textnumbers3 = "3" end
+  if t == 2 then textnumbers3 = "33" end
+  if t == 3 then textnumbers3 = "333" end
+  if t == 4 then textnumbers3 = "3333" end
+  if t == 5 then textnumbers3 = "33333" end
+  if t == 6 then textnumbers3 = "333333" end
+  if t == 7 then textnumbers3 = "3333333" end
+  if t == 8 then textnumbers3 = "33333333" end
+  if t == 9 then textnumbers3 = "333333333" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561734836,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber3,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 33, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers3 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num22()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560989364,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 333, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num23()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559039669,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 3333, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num24()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560710820,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 33333, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num25()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558547990,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 333333, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num26()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559727343,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 3333333, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num27()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 548979488,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 33333333, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num28()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 849397628,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 333333333, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number4()
@@ -1998,214 +1725,48 @@ function Number4()
     "444444444",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num29() end
-  if t == 2 then num30() end
-  if t == 3 then num31() end
-  if t == 4 then num32() end
-  if t == 5 then num33() end
-  if t == 6 then num34() end
-  if t == 7 then num35() end
-  if t == 8 then num36() end
-  if t == 9 then num37() end
-end
 
-function num29()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber4 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561663156,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber4 = "561663156" end
+  if t == 2 then textnumber4 = "561712308" end
+  if t == 3 then textnumber4 = "561482932" end
+  if t == 4 then textnumber4 = "561024182" end
+  if t == 5 then textnumber4 = "559320225" end
+  if t == 6 then textnumber4 = "561679469" end
+  if t == 7 then textnumber4 = "556960974" end
+  if t == 8 then textnumber4 = "602048625" end
+  if t == 9 then textnumber4 = "990022401" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 4, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers4 = ""
 
-function num30()
+  if t == 1 then textnumbers4 = "4" end
+  if t == 2 then textnumbers4 = "44" end
+  if t == 3 then textnumbers4 = "444" end
+  if t == 4 then textnumbers4 = "4444" end
+  if t == 5 then textnumbers4 = "44444" end
+  if t == 6 then textnumbers4 = "444444" end
+  if t == 7 then textnumbers4 = "4444444" end
+  if t == 8 then textnumbers4 = "44444444" end
+  if t == 9 then textnumbers4 = "444444444" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561712308,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber4,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 44, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers4 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num31()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561482932,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 444, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num32()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561024182,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 4444, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num33()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559320225,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 44444, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num34()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561679469,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 444444, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num35()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 556960974,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 4444444, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num36()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 602048625,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 44444444, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num37()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 990022401,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 444444444, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number5()
@@ -2222,214 +1783,48 @@ function Number5()
     "555555555",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num38() end
-  if t == 2 then num39() end
-  if t == 3 then num40() end
-  if t == 4 then num41() end
-  if t == 5 then num42() end
-  if t == 6 then num43() end
-  if t == 7 then num44() end
-  if t == 8 then num45() end
-  if t == 9 then num46() end
-end
 
-function num38()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber5 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561661108,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber5 = "561661108" end
+  if t == 2 then textnumber5 = "561763508" end
+  if t == 3 then textnumber5 = "560673972" end
+  if t == 4 then textnumber5 = "559412406" end
+  if t == 5 then textnumber5 = "561149103" end
+  if t == 6 then textnumber5 = "560690619" end
+  if t == 7 then textnumber5 = "554792492" end
+  if t == 8 then textnumber5 = "571831618" end
+  if t == 9 then textnumber5 = "7173911" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 5, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers5 = ""
 
-function num39()
+  if t == 1 then textnumbers5 = "5" end
+  if t == 2 then textnumbers5 = "55" end
+  if t == 3 then textnumbers5 = "555" end
+  if t == 4 then textnumbers5 = "5555" end
+  if t == 5 then textnumbers5 = "55555" end
+  if t == 6 then textnumbers5 = "555555" end
+  if t == 7 then textnumbers5 = "5555555" end
+  if t == 8 then textnumbers5 = "55555555" end
+  if t == 9 then textnumbers5 = "555555555" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561763508,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber5,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 55, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers5 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num40()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560673972,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 555, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num41()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559412406,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 5555, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num42()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561149103,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 55555, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num43()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560690619,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 555555, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num44()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 554792492,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 5555555, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num45()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 571831618,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 55555555, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num46()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 7173911,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 555555555, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number6()
@@ -2446,214 +1841,48 @@ function Number6()
     "666666666",
     "Назад",
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num47() end
-  if t == 2 then num48() end
-  if t == 3 then num49() end
-  if t == 4 then num50() end
-  if t == 5 then num51() end
-  if t == 6 then num52() end
-  if t == 7 then num53() end
-  if t == 8 then num54() end
-  if t == 9 then num55() end
-end
 
-function num47()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber6 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561667252,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber6 = "561667252" end
+  if t == 2 then textnumber6 = "561544372" end
+  if t == 3 then textnumber6 = "560905396" end
+  if t == 4 then textnumber6 = "560610487" end
+  if t == 5 then textnumber6 = "559496340" end
+  if t == 6 then textnumber6 = "559627761" end
+  if t == 7 then textnumber6 = "557266947" end
+  if t == 8 then textnumber6 = "582957980" end
+  if t == 9 then textnumber6 = "114244388" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 6, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers6 = ""
 
-function num48()
+  if t == 1 then textnumbers6 = "6" end
+  if t == 2 then textnumbers6 = "66" end
+  if t == 3 then textnumbers6 = "666" end
+  if t == 4 then textnumbers6 = "6666" end
+  if t == 5 then textnumbers6 = "66666" end
+  if t == 6 then textnumbers6 = "666666" end
+  if t == 7 then textnumbers6 = "6666666" end
+  if t == 8 then textnumbers6 = "66666666" end
+  if t == 9 then textnumbers6 = "666666666" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561544372,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber6,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 66, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers6 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num49()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560905396,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 666, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num50()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560610487,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 6666, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num51()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559496340,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 66666, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num52()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559627761,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 666666, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num53()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 557266947,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 6666666, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num54()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 582957980,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 66666666, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num55()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 114244388,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 666666666, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number7()
@@ -2670,214 +1899,48 @@ function Number7()
     "777777777",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num56() end
-  if t == 2 then num57() end
-  if t == 3 then num58() end
-  if t == 4 then num59() end
-  if t == 5 then num60() end
-  if t == 6 then num61() end
-  if t == 7 then num62() end
-  if t == 8 then num63() end
-  if t == 9 then num64() end
-end
 
-function num56()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber7 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561665204,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber7 = "561667252" end
+  if t == 2 then textnumber7 = "561544372" end
+  if t == 3 then textnumber7 = "560905396" end
+  if t == 4 then textnumber7 = "560610487" end
+  if t == 5 then textnumber7 = "559496340" end
+  if t == 6 then textnumber7 = "559627761" end
+  if t == 7 then textnumber7 = "557266947" end
+  if t == 8 then textnumber7 = "582957980" end
+  if t == 9 then textnumber7 = "114244388" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 7, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers7 = ""
 
-function num57()
+  if t == 1 then textnumbers7 = "7" end
+  if t == 2 then textnumbers7 = "77" end
+  if t == 3 then textnumbers7 = "777" end
+  if t == 4 then textnumbers7 = "7777" end
+  if t == 5 then textnumbers7 = "77777" end
+  if t == 6 then textnumbers7 = "777777" end
+  if t == 7 then textnumbers7 = "7777777" end
+  if t == 8 then textnumbers7 = "77777777" end
+  if t == 9 then textnumbers7 = "777777777" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561513652,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber7,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 77, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers7 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num58()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560080052,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 777, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num59()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558458039,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 7777, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num60()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558163089,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 77777, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num61()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558622159,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 777777, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num62()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 555082337,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 7777777, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num63()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 635560173,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 77777777, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num64()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 254404554,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 777777777, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number8()
@@ -2894,214 +1957,48 @@ function Number8()
     "888888888",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num65() end
-  if t == 2 then num66() end
-  if t == 3 then num67() end
-  if t == 4 then num68() end
-  if t == 5 then num69() end
-  if t == 6 then num70() end
-  if t == 7 then num71() end
-  if t == 8 then num72() end
-  if t == 9 then num73() end
-end
 
-function num65()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber8 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561654964,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber8 = "561654964" end
+  if t == 2 then textnumber8 = "561556660" end
+  if t == 3 then textnumber8 = "560049332" end
+  if t == 4 then textnumber8 = "560966832" end
+  if t == 5 then textnumber8 = "560180383" end
+  if t == 6 then textnumber8 = "561753350" end
+  if t == 7 then textnumber8 = "569093184" end
+  if t == 8 then textnumber8 = "604745022" end
+  if t == 9 then textnumber8 = "361475039" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 8, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers8 = ""
 
-function num66()
+  if t == 1 then textnumbers8 = "8" end
+  if t == 2 then textnumbers8 = "88" end
+  if t == 3 then textnumbers8 = "888" end
+  if t == 4 then textnumbers8 = "8888" end
+  if t == 5 then textnumbers8 = "88888" end
+  if t == 6 then textnumbers8 = "888888" end
+  if t == 7 then textnumbers8 = "8888888" end
+  if t == 8 then textnumbers8 = "88888888" end
+  if t == 9 then textnumbers8 = "888888888" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561556660,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber8,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 88, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers8 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num67()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560049332,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 888, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num68()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560966832,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 8888, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num69()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560180383,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 88888, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num70()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561753350,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 888888, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num71()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 569093184,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 8888888, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num72()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 604745022,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 88888888, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num73()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 361475039,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 888888888, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number9()
@@ -3118,214 +2015,48 @@ function Number9()
     "999999999",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num74() end
-  if t == 2 then num75() end
-  if t == 3 then num76() end
-  if t == 4 then num77() end
-  if t == 5 then num78() end
-  if t == 6 then num79() end
-  if t == 7 then num80() end
-  if t == 8 then num81() end
-  if t == 9 then num82() end
-end
 
-function num74()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber9 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561652916,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber9 = "561652916" end
+  if t == 2 then textnumber9 = "561607860" end
+  if t == 3 then textnumber9 = "560288948" end
+  if t == 4 then textnumber9 = "557978800" end
+  if t == 5 then textnumber9 = "558797956" end
+  if t == 6 then textnumber9 = "560698716" end
+  if t == 7 then textnumber9 = "566859686" end
+  if t == 8 then textnumber9 = "616403464" end
+  if t == 9 then textnumber9 = "452302829" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 9, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers9 = ""
 
-function num75()
+  if t == 1 then textnumbers9 = "9" end
+  if t == 2 then textnumbers9 = "99" end
+  if t == 3 then textnumbers9 = "999" end
+  if t == 4 then textnumbers9 = "9999" end
+  if t == 5 then textnumbers9 = "99999" end
+  if t == 6 then textnumbers9 = "999999" end
+  if t == 7 then textnumbers9 = "9999999" end
+  if t == 8 then textnumbers9 = "99999999" end
+  if t == 9 then textnumbers9 = "999999999" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561607860,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber9,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 99, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers9 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num76()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560288948,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 999, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num77()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 557978800,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 9999, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num78()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558797956,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 99999, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num79()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560698716,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 999999, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num80()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 566859686,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 9999999, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num81()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 616403464,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 99999999, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num82()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 452302829,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 999999999, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number10()
@@ -3342,214 +2073,48 @@ function Number10()
     "1000000000",
     "Назад",
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num83() end
-  if t == 2 then num84() end
-  if t == 3 then num85() end
-  if t == 4 then num86() end
-  if t == 5 then num87() end
-  if t == 6 then num88() end
-  if t == 7 then num89() end
-  if t == 8 then num90() end
-  if t == 9 then num91() end
-end
 
-function num83()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber10 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561659060,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber10 = "561659060" end
+  if t == 2 then textnumber10 = "561597620" end
+  if t == 3 then textnumber10 = "560278708" end
+  if t == 4 then textnumber10 = "558034096" end
+  if t == 5 then textnumber10 = "558853252" end
+  if t == 6 then textnumber10 = "560491868" end
+  if t == 7 then textnumber10 = "567177126" end
+  if t == 8 then textnumber10 = "615672328" end
+  if t == 9 then textnumber10 = "451571693" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 10, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers10 = ""
 
-function num84()
+  if t == 1 then textnumbers10 = "10" end
+  if t == 2 then textnumbers10 = "100" end
+  if t == 3 then textnumbers10 = "1000" end
+  if t == 4 then textnumbers10 = "10000" end
+  if t == 5 then textnumbers10 = "100000" end
+  if t == 6 then textnumbers10 = "1000000" end
+  if t == 7 then textnumbers10 = "10000000" end
+  if t == 8 then textnumbers10 = "100000000" end
+  if t == 9 then textnumbers10 = "1000000000" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561597620,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber10,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 100, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers10 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num85()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560278708,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num86()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558034096,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 10000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num87()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558853252,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 100000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num88()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560491868,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1000000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num89()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 567177126,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 10000000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num90()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 615672328,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 100000000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num91()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 451571693,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1000000000, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number11()
@@ -3574,182 +2139,46 @@ function Number11()
   if t == 6 then num97() end
   if t == 7 then num98() end
   if t == 8 then num99() end
-end
 
-function num92()
+  if t == nil then return end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  if t >=1 and t <=8 then
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561624244,
-     freeze = true
-   })
-end
+  local textnumber11 = ""
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 123, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  if t == 1 then textnumber11 = "561624244" end
+  if t == 2 then textnumber11 = "559742132" end
+  if t == 3 then textnumber11 = "561751218" end
+  if t == 4 then textnumber11 = "560491656" end
+  if t == 5 then textnumber11 = "558782190" end
+  if t == 6 then textnumber11 = "569383736" end
+  if t == 7 then textnumber11 = "638765005" end
+  if t == 8 then textnumber11 = "1760362100" end
 
-function num93()
+  local textnumbers11 = ""
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  if t == 1 then textnumbers11 = "123" end
+  if t == 2 then textnumbers11 = "1234" end
+  if t == 3 then textnumbers11 = "12345" end
+  if t == 4 then textnumbers11 = "123456" end
+  if t == 5 then textnumbers11 = "1234567" end
+  if t == 6 then textnumbers11 = "12345678" end
+  if t == 7 then textnumbers11 = "123456789" end
+  if t == 8 then textnumbers11 = "1234567890" end
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559742132,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber11,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1234, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers11 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num94()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561751218,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 12345, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num95()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560491656,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 123456, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num96()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558782190,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1234567, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num97()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 569383736,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 12345678, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num98()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 638765005,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 123456789, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num99()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 1760362100,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1234567890, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number12()
@@ -3763,145 +2192,42 @@ function Number12()
     "987654321",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num100() end
-  if t == 2 then num101() end
-  if t == 3 then num102() end
-  if t == 4 then num103() end
-  if t == 5 then num104() end
-  if t == 6 then num105() end
-end
 
-function num100()
+  if t >=1 and t <=6 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber12 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558812336,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber12 = "558812336" end
+  if t == 2 then textnumber12 = "561251460" end
+  if t == 3 then textnumber12 = "560618838" end
+  if t == 4 then textnumber12 = "568039010" end
+  if t == 5 then textnumber12 = "615098581" end
+  if t == 6 then textnumber12 = "465561465" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 9876, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers12 = ""
 
-function num101()
+  if t == 1 then textnumbers12 = "9876" end
+  if t == 2 then textnumbers12 = "98765" end
+  if t == 3 then textnumbers12 = "987654" end
+  if t == 4 then textnumbers12 = "9876543" end
+  if t == 5 then textnumbers12 = "98765432" end
+  if t == 6 then textnumbers12 = "987654321" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561251460,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber12,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 98765, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers12 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num102()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560618838,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 987654, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num103()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 568039010,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 9876543, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num104()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 615098581,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 98765432, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num105()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 465561465,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 987654321, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number13()
@@ -3918,214 +2244,48 @@ function Number13()
     "67676767",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num106() end
-  if t == 2 then num107() end
-  if t == 3 then num108() end
-  if t == 4 then num109() end
-  if t == 5 then num110() end
-  if t == 6 then num111() end
-  if t == 7 then num112() end
-  if t == 8 then num113() end
-  if t == 9 then num114() end
-end
 
-function num106()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber13 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560178359,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber13 = "560178359" end
+  if t == 2 then textnumber13 = "560866784" end
+  if t == 3 then textnumber13 = "626270299" end
+  if t == 4 then textnumber13 = "559246512" end
+  if t == 5 then textnumber13 = "560295277" end
+  if t == 6 then textnumber13 = "614820928" end
+  if t == 7 then textnumber13 = "560534711" end
+  if t == 8 then textnumber13 = "560371198" end
+  if t == 9 then textnumber13 = "627611041" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 6969, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers13 = ""
 
-function num107()
+  if t == 1 then textnumbers13 = "6969" end
+  if t == 2 then textnumbers13 = "696969" end
+  if t == 3 then textnumbers13 = "69696969" end
+  if t == 4 then textnumbers13 = "9696" end
+  if t == 5 then textnumbers13 = "969696" end
+  if t == 6 then textnumbers13 = "96969696" end
+  if t == 7 then textnumbers13 = "6767" end
+  if t == 8 then textnumbers13 = "676767" end
+  if t == 9 then textnumbers13 = "67676767" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560866784,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber13,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 696969, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers13 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num108()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 626270299,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 69696969, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num109()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559246512,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 9696, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num110()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560295277,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 969696, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num111()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 614820928,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 96969696, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num112()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560534711,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 67, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num113()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560371198,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 676767, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num114()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 627611041,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 67676767, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number14()
@@ -4142,214 +2302,48 @@ function Number14()
     "9000",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num115() end
-  if t == 2 then num116() end
-  if t == 3 then num117() end
-  if t == 4 then num118() end
-  if t == 5 then num119() end
-  if t == 6 then num120() end
-  if t == 7 then num121() end
-  if t == 8 then num122() end
-  if t == 9 then num123() end
-end
 
-function num115()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber14 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560278708,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber14 = "560278708" end
+  if t == 2 then textnumber14 = "558165172" end
+  if t == 3 then textnumber14 = "560442549" end
+  if t == 4 then textnumber14 = "558329013" end
+  if t == 5 then textnumber14 = "560344246" end
+  if t == 6 then textnumber14 = "557968566" end
+  if t == 7 then textnumber14 = "559983799" end
+  if t == 8 then textnumber14 = "557870263" end
+  if t == 9 then textnumber14 = "560147632" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 1000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers14 = ""
 
-function num116()
+  if t == 1 then textnumbers14 = "1000" end
+  if t == 2 then textnumbers14 = "2000" end
+  if t == 3 then textnumbers14 = "3000" end
+  if t == 4 then textnumbers14 = "4000" end
+  if t == 5 then textnumbers14 = "5000" end
+  if t == 6 then textnumbers14 = "6000" end
+  if t == 7 then textnumbers14 = "7000" end
+  if t == 8 then textnumbers14 = "8000" end
+  if t == 9 then textnumbers14 = "9000" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558165172,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber14,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 2000, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers14 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num117()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560442549,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 3000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num118()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558329013,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 4000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num119()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560344246,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 5000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num120()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 557968566,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 6000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num121()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559983799,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 7000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num122()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 557870263,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 8000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num123()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560147632,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 9000, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Number15()
@@ -4366,214 +2360,48 @@ function Number15()
     "90000",
     "Назад"
   }, nil, "Выбери желаемое число")
+
   if t == nil then return end
-  if t == 1 then num124() end
-  if t == 2 then num125() end
-  if t == 3 then num126() end
-  if t == 4 then num127() end
-  if t == 5 then num128() end
-  if t == 6 then num129() end
-  if t == 7 then num130() end
-  if t == 8 then num131() end
-  if t == 9 then num132() end
-end
 
-function num124()
+  if t >=1 and t <=9 then
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
+  local textnumber15 = ""
 
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558034096,
-     freeze = true
-   })
-end
+  if t == 1 then textnumber15 = "558034096" end
+  if t == 2 then textnumber15 = "558591165" end
+  if t == 3 then textnumber15 = "559148218" end
+  if t == 4 then textnumber15 = "559443111" end
+  if t == 5 then textnumber15 = "560000172" end
+  if t == 6 then textnumber15 = "560557225" end
+  if t == 7 then textnumber15 = "561114262" end
+  if t == 8 then textnumber15 = "561933459" end
+  if t == 9 then textnumber15 = "558296223" end
 
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 10000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
+  local textnumbers15 = ""
 
-function num125()
+  if t == 1 then textnumbers15 = "10000" end
+  if t == 2 then textnumbers15 = "20000" end
+  if t == 3 then textnumbers15 = "30000" end
+  if t == 4 then textnumbers15 = "40000" end
+  if t == 5 then textnumbers15 = "50000" end
+  if t == 6 then textnumbers15 = "60000" end
+  if t == 7 then textnumbers15 = "70000" end
+  if t == 8 then textnumbers15 = "80000" end
+  if t == 9 then textnumbers15 = "90000" end
 
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558591165,
-     freeze = true
-   })
-end
+  local list = {}
+  for i, v in ipairs(r) do
+    table.insert(list, {
+      address = v.address + 400,
+      flags = gg.TYPE_DWORD,
+      value = textnumber15,
+      freeze = true
+    })
+ end
 
 gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 20000, подними уровень,\n или поменяй мир чтоб значение обновилось")
+gg.toast("Теперь у тебя уровень " .. textnumbers15 .. ", подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
-
-function num126()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559148218,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 30000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num127()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 559443111,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 40000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num128()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560000172,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 50000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num129()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 560557225,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 60000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num130()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561114262,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 70000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num131()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 561933459,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 80000, подними уровень,\n или поменяй мир чтоб значение обновилось")
-end
-
-function num132()
-
- local r = gg.getResults(10)
- if #r == 0 then
-  gg.toast("Сначала найди значение")
-  return
-end
-
- local list = {}
- for i, v in ipairs(r) do
-   table.insert(list, {
-     address = v.address + 400,
-     flags = gg.TYPE_DWORD,
-     value = 558296223,
-     freeze = true
-   })
-end
-
-gg.addListItems(list)
-gg.toast("Теперь у тебя уровень 90000, подними уровень,\n или поменяй мир чтоб значение обновилось")
 end
 
 function Fly()
@@ -4590,7 +2418,7 @@ end
 
 function Search2()
 
-gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_OTHER)
+gg.setRanges(gg.REGION_ANONYMOUS + gg.REGION_C_ALLOC)
 gg.searchNumber("29000;500;15500;4400::13", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)
 gg.processResume()
 revert = gg.getResults(100000, nil, nil, nil, nil, nil, nil, nil, nil)
@@ -4599,7 +2427,7 @@ gg.processResume()
 
  r = gg.getResults(1)
  if #r == 0 then
-  gg.toast("Сначала найди значение")
+  gg.toast("Не найдено")
   return
 end
 
@@ -4818,7 +2646,7 @@ gg.toast("Готово, яхта будет летать на высоте" .. v
 end
 
 function InfoScript()
-  gg.alert("Мой скрипт\nВерсия 1.0\nФункции\n Нитро(без кд)\n бесплатные кард-паки\n много всего(денег, XP, и т.д.\n добавление нитро, починок\n изменение цвета интерфейса\n режим призрака, неподвижность(PlayerList хаки)\n изменение гравитации\n открытие секретных машин\n изменение ника\n изменение текстур прицепов на текстуры машин\n изменение груза(только на машинах Zed, Hercules\n выход из машины в мультиплеере\n покупка всех машин(Открыть машины)\n Большой уровень\n Летающая яхта\n Используй скрипт только в добрых намериваниях для игроков!\n Автор:𓆩𓅃ᦋ⃟ꪹꪮ⃢ꪑ⃞ỉꪶ⃝ꪖ𓆪 \n сделано для Off The Road v.1.18.1 armeadi-v7a, Android TV 11")
+  gg.alert("Мой скрипт\nВерсия 1.0\nФункции\n Нитро(без кд)\n бесплатные кард-паки\n много всего(денег, XP, и т.д.\n добавление нитро, починок\n изменение цвета интерфейса\n режим призрака, неподвижность(PlayerList хаки)\n изменение гравитации\n открытие секретных машин\n изменение ника\n изменение текстур прицепов на текстуры машин\n изменение груза(только на машинах Zed, Hercules)\n выход из машины в мультиплеере\n покупка всех машин(Открыть машины)\n Большой уровень\n Летающая яхта\n Используй скрипт только в добрых намериваниях для игроков!\n Автор:𓆩𓅃ᦋ⃟ꪹꪮ⃢ꪑ⃞ỉꪶ⃝ꪖ𓆪 \n сделано для Off The Road v.1.18.1 armeadi-v7a, Android TV 11")
 end
 
 while true do 
